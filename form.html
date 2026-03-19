@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buat Ucapan Lebaran – E-Card</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Form Page Specific ── */
+
+    body { background: var(--green-deep); }
+
+    .form-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 60px 20px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top nav back button */
+    .top-nav {
+      position: fixed;
+      top: 12px;
+      left: 20px;
+      z-index: 99;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50px;
+      background: rgba(13,61,43,0.7);
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .back-btn:hover {
+      background: rgba(201,168,76,0.15);
+      transform: translateX(-3px);
+    }
+
+    /* Page heading */
+    .form-heading {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeInDown 0.7s ease both;
+    }
+
+    .form-heading .sub {
+      font-family: 'Amiri', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .form-heading h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--cream);
+      margin: 6px 0 4px;
+    }
+
+    .form-heading p {
+      color: var(--cream-dark);
+      opacity: 0.7;
+      font-size: 0.95rem;
+    }
+
+    /* Form card */
+    .form-card {
+      background: rgba(26, 92, 63, 0.45);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      width: 100%;
+      max-width: 620px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-deep);
+      animation: scaleIn 0.6s 0.2s ease both;
+    }
+
+    /* Form group */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      color: var(--gold-pale);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .form-group label span.required {
+      color: var(--gold);
+      margin-left: 4px;
+    }
+
+    /* Inputs */
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(13, 61, 43, 0.6);
+      border: 1.5px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius-md);
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: rgba(253,246,227,0.35);
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--gold);
+      background: rgba(13,61,43,0.8);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Character counter */
+    .char-count {
+      text-align: right;
+      font-size: 0.78rem;
+      color: rgba(253,246,227,0.4);
+      margin-top: 4px;
+    }
+
+    .char-count.near { color: var(--gold); }
+    .char-count.over  { color: #ff7a7a; }
+
+    /* Template picker */
+    .template-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      color: var(--gold-pale);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+    }
+
+    .template-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .template-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .template-preview {
+      border: 2.5px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .template-option input:checked + .template-preview {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.3);
+    }
+
+    .template-option:hover .template-preview {
+      border-color: rgba(201,168,76,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Template 1: Classic Green */
+    .tpl-1 {
+      background: linear-gradient(135deg, #0d3d2b 0%, #1a5c3f 50%, #0d3d2b 100%);
+    }
+
+    .tpl-1::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(201,168,76,0.06) 0, rgba(201,168,76,0.06) 1px,
+        transparent 1px, transparent 12px
+      );
+    }
+
+    .tpl-1-inner {
+      text-align: center;
+      z-index: 1;
+    }
+
+    .tpl-1-inner .tpl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .tpl-1-inner .tpl-sub {
+      font-size: 0.55rem;
+      color: var(--cream-dark);
+      opacity: 0.7;
+    }
+
+    /* Template 2: Royal Gold */
+    .tpl-2 {
+      background: linear-gradient(135deg, #3d2800 0%, #7a5000 50%, #3d2800 100%);
+    }
+
+    /* Template 3: Night Blue */
+    .tpl-3 {
+      background: linear-gradient(135deg, #0d1b3e 0%, #1a3a6b 50%, #0d1b3e 100%);
+    }
+
+    /* Template 4: Earthy Rose */
+    .tpl-4 {
+      background: linear-gradient(135deg, #3d1a00 0%, #8b3a00 50%, #3d1a00 100%);
+    }
+
+    .template-name {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--cream-dark);
+      margin-top: 6px;
+      opacity: 0.75;
+    }
+
+    /* Check badge on selected */
+    .template-option input:checked ~ .template-name {
+      color: var(--gold);
+      opacity: 1;
+      font-weight: 700;
+    }
+
+    .check-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: var(--green-deep);
+      font-weight: 900;
+      opacity: 0;
+      transform: scale(0);
+      transition: var(--transition);
+    }
+
+    .template-option input:checked + .template-preview .check-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Divider in form */
+    .form-divider {
+      border: none;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      margin: 28px 0;
+    }
+
+    /* Submit area */
+    .submit-area {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+      animation: pulse-gold 2s ease-in-out infinite;
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(253,246,227,0.45);
+    }
+
+    /* Validation error */
+    .error-msg {
+      color: #ff9a9a;
+      font-size: 0.82rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-input.error, .form-textarea.error {
+      border-color: #ff7a7a;
+    }
+
+    /* Tpl mini icons */
+    .tpl-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      .form-card {
+        padding: 24px 18px;
+      }
+      .template-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="bg-pattern"></div>
+
+    <!-- Back navigation -->
+    <nav class="top-nav">
+      <a href="index.html" class="back-btn">← Beranda</a>
+    </nav>
+
+    <main class="form-page">
+      <!-- Heading -->
+      <div class="form-heading">
+        <p class="sub">✦ Langkah 1 dari 2 ✦</p>
+        <h1>Buat Kartu Ucapan</h1>
+        <div class="gold-divider"></div>
+        <p>Isi formulir di bawah untuk membuat kartu Lebaran personalmu</p>
+      </div>
+
+      <!-- Form card -->
+      <div class="form-card">
+        <form id="lebaran-form" novalidate>
+
+          <!-- Nama pengirim -->
+          <div class="form-group">
+            <label for="nama-pengirim">Nama Pengirim <span class="required">*</span></label>
+            <input
+              type="text"
+              id="nama-pengirim"
+              class="form-input"
+              placeholder="Nama kamu / keluargamu..."
+              maxlength="60"
+              autocomplete="name"
+            />
+            <div class="error-msg" id="err-pengirim">Nama pengirim wajib diisi.</div>
+          </div>
+
+          <!-- Nama penerima -->
+          <div class="form-group">
+            <label for="nama-penerima">Nama Penerima <span class="required">*</span></label>
+            <input
+              type="text"
+              id="nama-penerima"
+              class="form-input"
+              placeholder="Nama orang yang kamu tuju..."
+              maxlength="60"
+            />
+            <div class="error-msg" id="err-penerima">Nama penerima wajib diisi.</div>
+          </div>
+
+          <!-- Pesan ucapan -->
+          <div class="form-group">
+            <label for="pesan">Pesan Ucapan <span class="required">*</span></label>
+            <textarea
+              id="pesan"
+              class="form-textarea"
+              placeholder="Tulis pesan tulus dari hatimu..."
+              maxlength="280"
+            ></textarea>
+            <div class="char-count" id="char-count">0 / 280</div>
+            <div class="error-msg" id="err-pesan">Pesan ucapan wajib diisi.</div>
+          </div>
+
+          <hr class="form-divider"/>
+
+          <!-- Template pilihan -->
+          <div class="form-group">
+            <span class="template-label">Pilih Desain Kartu <span class="required">*</span></span>
+            <div class="template-grid">
+
+              <!-- Template 1: Emerald Classic -->
+              <label class="template-option">
+                <input type="radio" name="template" value="1" checked/>
+                <div class="template-preview tpl-1">
+                  <div class="tpl-1-inner">
+                    <div class="tpl-icon">🕌</div>
+                    <div class="tpl-title">Emerald</div>
+                    <div class="tpl-sub">Classic</div>
+                  </div>
+                  <div class="check-badge">✓</div>
+                </div>
+                <div class="template-name">Emerald Classic</div>
+              </label>
+
+              <!-- Template 2: Royal Gold -->
+              <label class="template-option">
+                <input type="radio" name="template" value="2"/>
+                <div class="template-preview tpl-2">
+                  <div class="tpl-1-inner">
+                    <div class="tpl-icon">✨</div>
+                    <div class="tpl-title" style="color:#e8c96a">Royal Gold</div>
+                    <div class="tpl-sub" style="color:#f5e6b0">Premium</div>
+                  </div>
+                  <div class="check-badge">✓</div>
+                </div>
+                <div class="template-name">Royal Gold</div>
+              </label>
+
+              <!-- Template 3: Midnight Blue -->
+              <label class="template-option">
+                <input type="radio" name="template" value="3"/>
+                <div class="template-preview tpl-3">
+                  <div class="tpl-1-inner">
+                    <div class="tpl-icon">🌙</div>
+                    <div class="tpl-title" style="color:#7ab8e8">Midnight</div>
+                    <div class="tpl-sub" style="color:#a8c8e8">Blue</div>
+                  </div>
+                  <div class="check-badge">✓</div>
+                </div>
+                <div class="template-name">Midnight Blue</div>
+              </label>
+
+              <!-- Template 4: Terracotta Warm -->
+              <label class="template-option">
+                <input type="radio" name="template" value="4"/>
+                <div class="template-preview tpl-4">
+                  <div class="tpl-1-inner">
+                    <div class="tpl-icon">🌸</div>
+                    <div class="tpl-title" style="color:#ffb366">Terracotta</div>
+                    <div class="tpl-sub" style="color:#ffd4a0">Warm</div>
+                  </div>
+                  <div class="check-badge">✓</div>
+                </div>
+                <div class="template-name">Terracotta</div>
+              </label>
+
+            </div>
+          </div>
+
+          <hr class="form-divider"/>
+
+          <!-- Submit -->
+          <div class="submit-area">
+            <button type="submit" class="btn btn-gold btn-submit">
+              🎴 Buat Kartu Sekarang
+            </button>
+            <p class="form-note">Data tersimpan di perangkatmu (localStorage) — tidak dikirim ke server manapun.</p>
+          </div>
+
+        </form>
+      </div>
+    </main>
+
+    <div id="toast"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // ── Pre-fill from localStorage if exists ──
+    const saved = localStorage.getItem('lebaranCard');
+    if (saved) {
+      const d = JSON.parse(saved);
+      document.getElementById('nama-pengirim').value = d.pengirim || '';
+      document.getElementById('nama-penerima').value = d.penerima || '';
+      document.getElementById('pesan').value = d.pesan || '';
+      // Select template
+      const tplInput = document.querySelector(`input[name="template"][value="${d.template || 1}"]`);
+      if (tplInput) tplInput.checked = true;
+      updateCharCount();
+    }
+
+    // ── Character counter ──
+    const pesanEl = document.getElementById('pesan');
+    const charEl  = document.getElementById('char-count');
+
+    function updateCharCount() {
+      const len = pesanEl.value.length;
+      charEl.textContent = `${len} / 280`;
+      charEl.className = 'char-count' + (len > 250 ? ' near' : '') + (len >= 280 ? ' over' : '');
+    }
+
+    pesanEl.addEventListener('input', updateCharCount);
+
+    // ── Validation & submit ──
+    document.getElementById('lebaran-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const pengirim = document.getElementById('nama-pengirim').value.trim();
+      const penerima = document.getElementById('nama-penerima').value.trim();
+      const pesan    = document.getElementById('pesan').value.trim();
+      const template = document.querySelector('input[name="template"]:checked').value;
+
+      let valid = true;
+
+      // Helper: show/hide error
+      function setError(inputId, errId, show) {
+        const inp = document.getElementById(inputId);
+        const err = document.getElementById(errId);
+        if (show) {
+          inp.classList.add('error');
+          err.style.display = 'block';
+          valid = false;
+        } else {
+          inp.classList.remove('error');
+          err.style.display = 'none';
+        }
+      }
+
+      setError('nama-pengirim', 'err-pengirim', !pengirim);
+      setError('nama-penerima', 'err-penerima', !penerima);
+      setError('pesan', 'err-pesan', !pesan);
+
+      if (!valid) {
+        showToast('⚠️ Mohon lengkapi semua field!');
+        return;
+      }
+
+      // Save to localStorage
+      const data = { pengirim, penerima, pesan, template, createdAt: new Date().toISOString() };
+      localStorage.setItem('lebaranCard', JSON.stringify(data));
+
+      showToast('✅ Kartu tersimpan! Mengalihkan...');
+
+      setTimeout(() => {
+        window.location.href = 'card.html';
+      }, 900);
+    });
+
+    // ── Clear errors on input ──
+    ['nama-pengirim','nama-penerima','pesan'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        this.classList.remove('error');
+      });
+    });
+  </script>
+</body>
+</html>

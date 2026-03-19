@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kartu Ucapan Lebaran – E-Card</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Card Preview Page ── */
+
+    body { background: var(--green-deep); }
+
+    .card-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 70px 20px 120px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-nav {
+      position: fixed;
+      top: 12px;
+      left: 20px;
+      z-index: 99;
+      display: flex;
+      gap: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50px;
+      background: rgba(13,61,43,0.7);
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .back-btn:hover {
+      background: rgba(201,168,76,0.15);
+    }
+
+    /* Page heading */
+    .card-heading {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeInDown 0.7s ease both;
+    }
+
+    .card-heading .sub {
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .card-heading h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--cream);
+      margin: 6px 0 4px;
+    }
+
+    /* ===========================
+       THE CARD ITSELF
+    =========================== */
+    #lebaran-card {
+      width: 100%;
+      max-width: 540px;
+      min-height: 400px;
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,168,76,0.2);
+      animation: scaleIn 0.7s 0.3s ease both;
+      cursor: default;
+      transition: transform 0.4s;
+    }
+
+    #lebaran-card:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    /* ── Template 1: Emerald Classic ── */
+    .card-tpl-1 {
+      background: linear-gradient(160deg, #062b1c 0%, #0d3d2b 35%, #1a5c3f 65%, #0a2e1e 100%);
+    }
+
+    .card-tpl-1 .card-pattern {
+      background-image:
+        repeating-linear-gradient(45deg, rgba(201,168,76,0.05) 0, rgba(201,168,76,0.05) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(201,168,76,0.05) 0, rgba(201,168,76,0.05) 1px, transparent 1px, transparent 20px);
+    }
+
+    /* ── Template 2: Royal Gold ── */
+    .card-tpl-2 {
+      background: linear-gradient(160deg, #1e0d00 0%, #4a2800 35%, #7a4800 65%, #2d1400 100%);
+    }
+
+    .card-tpl-2 .card-accent { color: #e8c96a; }
+    .card-tpl-2 .card-title-text { color: #fdf6e3; }
+    .card-tpl-2 .card-arabic { color: #e8c96a; }
+    .card-tpl-2 .card-to, .card-tpl-2 .card-from-label { color: rgba(245,230,176,0.7); }
+    .card-tpl-2 .card-names { color: #f5e6b0; }
+    .card-tpl-2 .card-message { color: #f0dfa0; border-color: rgba(232,201,106,0.25); }
+    .card-tpl-2 .card-divider-bar { background: linear-gradient(90deg, transparent, #e8c96a, transparent); }
+    .card-tpl-2 .card-pattern {
+      background-image: radial-gradient(circle at 30% 20%, rgba(232,201,106,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(232,201,106,0.06) 0%, transparent 50%);
+    }
+    .card-tpl-2 .card-corner { fill: #e8c96a; }
+
+    /* ── Template 3: Midnight Blue ── */
+    .card-tpl-3 {
+      background: linear-gradient(160deg, #040d20 0%, #0d1b3e 35%, #1a3a6b 65%, #061028 100%);
+    }
+
+    .card-tpl-3 .card-accent { color: #7ab8e8; }
+    .card-tpl-3 .card-title-text { color: #e0eeff; }
+    .card-tpl-3 .card-arabic { color: #7ab8e8; }
+    .card-tpl-3 .card-to, .card-tpl-3 .card-from-label { color: rgba(180,210,240,0.65); }
+    .card-tpl-3 .card-names { color: #c0d8f5; }
+    .card-tpl-3 .card-message { color: #d5e8f8; border-color: rgba(122,184,232,0.25); }
+    .card-tpl-3 .card-divider-bar { background: linear-gradient(90deg, transparent, #7ab8e8, transparent); }
+    .card-tpl-3 .card-pattern {
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(122,184,232,0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(100,160,220,0.08) 0%, transparent 40%);
+    }
+    .card-tpl-3 .card-corner { fill: #7ab8e8; }
+
+    /* ── Template 4: Terracotta Warm ── */
+    .card-tpl-4 {
+      background: linear-gradient(160deg, #1e0800 0%, #3d1500 35%, #6b2800 65%, #2d0e00 100%);
+    }
+
+    .card-tpl-4 .card-accent { color: #ffb366; }
+    .card-tpl-4 .card-title-text { color: #fff0e0; }
+    .card-tpl-4 .card-arabic { color: #ffb366; }
+    .card-tpl-4 .card-to, .card-tpl-4 .card-from-label { color: rgba(255,200,150,0.65); }
+    .card-tpl-4 .card-names { color: #ffd4a0; }
+    .card-tpl-4 .card-message { color: #ffe8cc; border-color: rgba(255,179,102,0.25); }
+    .card-tpl-4 .card-divider-bar { background: linear-gradient(90deg, transparent, #ffb366, transparent); }
+    .card-tpl-4 .card-pattern {
+      background-image: radial-gradient(circle at 60% 20%, rgba(255,179,102,0.1) 0%, transparent 40%);
+    }
+    .card-tpl-4 .card-corner { fill: #ffb366; }
+
+    /* ── Card inner layout ── */
+    .card-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Corner ornaments */
+    .card-corners {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .card-corner-svg {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+    }
+
+    .corner-tl { top: 0; left: 0; }
+    .corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+    .corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+    .corner-br { bottom: 0; right: 0; transform: scale(-1); }
+
+    /* Card inner content */
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      padding: 44px 40px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Default accent colors (template 1) */
+    .card-accent { color: var(--gold); }
+    .card-title-text { color: var(--cream); }
+    .card-arabic { color: var(--gold); }
+    .card-to, .card-from-label { color: rgba(253,246,227,0.6); }
+    .card-names { color: var(--cream); }
+    .card-message { color: var(--cream-dark); border-color: rgba(201,168,76,0.2); }
+    .card-divider-bar { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .card-corner { fill: var(--gold); }
+
+    /* Arabic text on card */
+    .card-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      line-height: 1.4;
+      margin-bottom: 6px;
+      animation: fadeIn 0.8s 0.6s ease both;
+    }
+
+    /* Card main title */
+    .card-title-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      animation: fadeInDown 0.7s 0.5s ease both;
+    }
+
+    .card-year {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      animation: fadeIn 0.7s 0.7s ease both;
+    }
+
+    .card-divider-bar {
+      height: 1.5px;
+      width: 120px;
+      margin: 0 auto 20px;
+      animation: fadeIn 0.7s 0.8s ease both;
+    }
+
+    /* To/From section */
+    .card-recipients {
+      margin-bottom: 20px;
+      animation: fadeInUp 0.7s 0.9s ease both;
+    }
+
+    .card-to {
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .card-names {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Message box */
+    .card-message {
+      font-size: clamp(0.82rem, 1.8vw, 0.95rem);
+      line-height: 1.8;
+      max-width: 420px;
+      border: 1px solid;
+      border-radius: 12px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      font-style: italic;
+      animation: fadeIn 0.8s 1s ease both;
+    }
+
+    /* From section */
+    .card-from {
+      animation: fadeInUp 0.7s 1.1s ease both;
+    }
+
+    .card-from-label {
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .card-from-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      font-weight: 700;
+    }
+
+    /* Date stamp */
+    .card-date {
+      font-size: 0.72rem;
+      opacity: 0.45;
+      margin-top: 20px;
+      letter-spacing: 1px;
+      animation: fadeIn 0.8s 1.2s ease both;
+    }
+
+    /* ============================
+       Action buttons
+    ============================ */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+      animation: fadeInUp 0.7s 0.8s ease both;
+    }
+
+    .action-row .btn {
+      font-size: 0.88rem;
+      padding: 12px 22px;
+    }
+
+    /* Share info box */
+    .share-box {
+      margin-top: 24px;
+      width: 100%;
+      max-width: 540px;
+      background: rgba(26,92,63,0.35);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      animation: fadeInUp 0.7s 1s ease both;
+    }
+
+    .share-box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .share-link-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .share-link-input {
+      flex: 1;
+      padding: 10px 14px;
+      background: rgba(13,61,43,0.6);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius-sm);
+      color: var(--cream-dark);
+      font-size: 0.8rem;
+      font-family: 'Lato', sans-serif;
+      outline: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: text;
+    }
+
+    .share-link-input:focus { border-color: var(--gold); }
+
+    /* No card fallback */
+    .no-card {
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeIn 0.6s ease both;
+    }
+
+    .no-card .icon { font-size: 3rem; margin-bottom: 16px; }
+    .no-card h2 {
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .no-card p {
+      color: var(--cream-dark);
+      opacity: 0.7;
+      margin-bottom: 24px;
+    }
+
+    /* Loading state */
+    .card-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid rgba(201,168,76,0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 520px) {
+      .card-inner { padding: 32px 22px 28px; }
+      .action-row .btn { flex: 1 1 calc(50% - 6px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="bg-pattern"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Back navigation -->
+    <nav class="top-nav">
+      <a href="index.html" class="back-btn">← Beranda</a>
+      <a href="form.html" class="back-btn">✏️ Edit</a>
+    </nav>
+
+    <main class="card-page">
+      <div class="card-heading">
+        <p class="sub">✦ Kartu Ucapanmu ✦</p>
+        <h1>Preview Kartu Lebaran</h1>
+        <div class="gold-divider"></div>
+      </div>
+
+      <!-- Card will be injected here -->
+      <div id="card-container">
+        <div class="card-loading">
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="action-row" id="action-row" style="display:none">
+        <button class="btn btn-gold" id="btn-download">
+          ⬇️ Download Kartu
+        </button>
+        <button class="btn btn-outline" id="btn-copy-link">
+          🔗 Copy Link
+        </button>
+        <button class="btn btn-outline" id="btn-share-wa">
+          💬 Bagikan WA
+        </button>
+        <a href="form.html" class="btn btn-white" id="btn-edit">
+          ✏️ Buat Baru
+        </a>
+      </div>
+
+      <!-- Share link box -->
+      <div class="share-box" id="share-box" style="display:none">
+        <div class="share-box-title">🔗 Link Ucapan Kamu</div>
+        <div class="share-link-row">
+          <input type="text" class="share-link-input" id="share-link-text" readonly/>
+          <button class="btn btn-gold" id="btn-copy-inline" style="padding:10px 16px; border-radius:8px; font-size:0.8rem;">
+            Salin
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast"></div>
+  </div>
+
+  <!-- html2canvas CDN for download feature -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // ═══════════════════════════════
+    // CARD RENDERING ENGINE
+    // ═══════════════════════════════
+
+    // Template configurations
+    const templates = {
+      1: {
+        class: 'card-tpl-1',
+        mainColor: '#c9a84c',
+        accentFill: '#c9a84c',
+        label: 'Emerald Classic'
+      },
+      2: {
+        class: 'card-tpl-2',
+        mainColor: '#e8c96a',
+        accentFill: '#e8c96a',
+        label: 'Royal Gold'
+      },
+      3: {
+        class: 'card-tpl-3',
+        mainColor: '#7ab8e8',
+        accentFill: '#7ab8e8',
+        label: 'Midnight Blue'
+      },
+      4: {
+        class: 'card-tpl-4',
+        mainColor: '#ffb366',
+        accentFill: '#ffb366',
+        label: 'Terracotta'
+      }
+    };
+
+    // Corner SVG ornament
+    function cornerSVG(tplClass) {
+      return `
+        <svg class="card-corner-svg" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 0 L40 0 Q0 0 0 40 Z" class="card-corner" opacity="0.15"/>
+          <path d="M0 0 L25 0 Q5 0 0 20 Z" class="card-corner" opacity="0.25"/>
+          <circle cx="10" cy="10" r="3" class="card-corner" opacity="0.5"/>
+          <line x1="0" y1="0" x2="18" y2="0" class="card-corner" stroke-width="1.5" opacity="0.6" style="stroke:currentColor;fill:none"/>
+          <line x1="0" y1="0" x2="0" y2="18" class="card-corner" stroke-width="1.5" opacity="0.6" style="stroke:currentColor;fill:none"/>
+          <path d="M18 0 Q8 0 0 8" fill="none" stroke-width="1" class="card-corner" opacity="0.4" style="stroke:currentColor"/>
+        </svg>
+      `;
+    }
+
+    // Generate decorative stars for inside card
+    function cardStarsHTML() {
+      let html = '';
+      for (let i = 0; i < 12; i++) {
+        const size = 2 + Math.random() * 2;
+        html += `<circle cx="${Math.random()*520+10}" cy="${Math.random()*380+10}" r="${size}" fill="rgba(255,255,255,0.15)"/>`;
+      }
+      return html;
+    }
+
+    // Format date
+    function formatDate(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    // ── Main: render card from localStorage ──
+    function renderCard() {
+      const raw = localStorage.getItem('lebaranCard');
+      const container = document.getElementById('card-container');
+
+      if (!raw) {
+        // No data
+        container.innerHTML = `
+          <div class="no-card">
+            <div class="icon">🎴</div>
+            <h2>Belum Ada Kartu</h2>
+            <p>Kamu belum membuat kartu ucapan.<br>Yuk buat sekarang!</p>
+            <a href="form.html" class="btn btn-gold">🕌 Buat Ucapan</a>
+          </div>
+        `;
+        return;
+      }
+
+      const data = JSON.parse(raw);
+      const tpl = templates[data.template] || templates[1];
+
+      // Check URL params (shared link)
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlPengirim = urlParams.get('dari');
+      const urlPenerima = urlParams.get('untuk');
+      const urlPesan    = urlParams.get('pesan');
+      const urlTemplate = urlParams.get('tpl');
+
+      const pengirim = urlPengirim || data.pengirim;
+      const penerima = urlPenerima || data.penerima;
+      const pesan    = urlPesan    || data.pesan;
+      const tplKey   = urlTemplate || data.template;
+      const activeTpl = templates[tplKey] || templates[1];
+
+      // Build card HTML
+      const cardHTML = `
+        <div id="lebaran-card" class="${activeTpl.class}">
+          <!-- Texture layer -->
+          <div class="card-pattern"></div>
+
+          <!-- Background stars -->
+          <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+            ${cardStarsHTML()}
+          </svg>
+
+          <!-- Corner ornaments -->
+          <div class="card-corners">
+            <div class="corner-tl card-corner-svg">${cornerSVG()}</div>
+            <div class="corner-tr card-corner-svg">${cornerSVG()}</div>
+            <div class="corner-bl card-corner-svg">${cornerSVG()}</div>
+            <div class="corner-br card-corner-svg">${cornerSVG()}</div>
+          </div>
+
+          <!-- Inner content -->
+          <div class="card-inner">
+            <!-- Arabic greeting -->
+            <p class="card-arabic">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم</p>
+
+            <!-- Title -->
+            <h2 class="card-title-text">Selamat Idul Fitri</h2>
+            <p class="card-accent card-year">1447 H · 2026 M</p>
+
+            <!-- Divider -->
+            <div class="card-divider-bar"></div>
+
+            <!-- To: -->
+            <div class="card-recipients">
+              <p class="card-to">🌙 Kepada Yth.</p>
+              <p class="card-names">${escapeHtml(penerima)}</p>
+            </div>
+
+            <!-- Arabic sub -->
+            <p class="card-arabic" style="font-size:1rem;margin-bottom:14px">
+              تَقَبَّلَ اللهُ مِنَّا وَمِنْكُم
+            </p>
+
+            <!-- Message -->
+            <div class="card-message">
+              "${escapeHtml(pesan)}"
+            </div>
+
+            <!-- From -->
+            <div class="card-from">
+              <p class="card-from-label">Dengan tulus,</p>
+              <p class="card-names card-from-name">${escapeHtml(pengirim)}</p>
+            </div>
+
+            <!-- Date -->
+            <p class="card-date">${formatDate(data.createdAt)}</p>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = cardHTML;
+
+      // Show action buttons
+      document.getElementById('action-row').style.display = 'flex';
+      document.getElementById('share-box').style.display = 'block';
+
+      // Generate share link
+      generateShareLink(data);
+
+      // Trigger confetti!
+      setTimeout(launchConfetti, 500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ── Generate shareable URL with encoded params ──
+    function generateShareLink(data) {
+      const base = window.location.origin + window.location.pathname;
+      const params = new URLSearchParams({
+        dari: data.pengirim,
+        untuk: data.penerima,
+        pesan: data.pesan,
+        tpl: data.template
+      });
+      const link = `${base}?${params.toString()}`;
+      const input = document.getElementById('share-link-text');
+      if (input) input.value = link;
+    }
+
+    // ── Copy Link ──
+    function copyLink() {
+      const linkText = document.getElementById('share-link-text').value;
+      if (!linkText) { showToast('⚠️ Link tidak tersedia'); return; }
+      navigator.clipboard.writeText(linkText)
+        .then(() => showToast('✅ Link berhasil disalin!'))
+        .catch(() => {
+          // Fallback
+          const ta = document.createElement('textarea');
+          ta.value = linkText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('✅ Link berhasil disalin!');
+        });
+    }
+
+    document.getElementById('btn-copy-link')?.addEventListener('click', copyLink);
+    document.getElementById('btn-copy-inline')?.addEventListener('click', copyLink);
+
+    // ── Share to WhatsApp ──
+    document.getElementById('btn-share-wa')?.addEventListener('click', () => {
+      const raw = localStorage.getItem('lebaranCard');
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      const link = document.getElementById('share-link-text')?.value || window.location.href;
+      const msg = encodeURIComponent(
+        `🌙 *Selamat Idul Fitri 1447 H* 🌙\n\n` +
+        `Kepada ${d.penerima},\n\n${d.pesan}\n\nDari: ${d.pengirim}\n\n🎴 Lihat kartu: ${link}`
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    });
+
+    // ── Download as Image ──
+    document.getElementById('btn-download')?.addEventListener('click', async () => {
+      const card = document.getElementById('lebaran-card');
+      if (!card) { showToast('⚠️ Kartu tidak ditemukan'); return; }
+
+      showToast('⏳ Menyiapkan gambar...');
+
+      try {
+        const canvas = await html2canvas(card, {
+          scale: 2.5,
+          useCORS: true,
+          backgroundColor: null,
+          logging: false
+        });
+
+        const link = document.createElement('a');
+        const raw = localStorage.getItem('lebaranCard');
+        const d = raw ? JSON.parse(raw) : {};
+        link.download = `kartu-lebaran-${(d.penerima || 'ucapan').replace(/\s/g,'-')}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+
+        showToast('✅ Kartu berhasil diunduh!');
+        launchConfetti();
+      } catch (err) {
+        showToast('⚠️ Gagal mengunduh. Coba screenshot manual.');
+        console.error(err);
+      }
+    });
+
+    // ══════════════════════════════
+    // CONFETTI ENGINE
+    // ══════════════════════════════
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      // Colors: gold, green, cream
+      const colors = ['#c9a84c','#e8c96a','#f5e6b0','#2e8b57','#1a5c3f','#ffffff','#fdf6e3'];
+
+      const particles = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -10,
+        vx: (Math.random() - 0.5) * 3,
+        vy: 2 + Math.random() * 4,
+        size: 6 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 8,
+        shape: Math.random() > 0.5 ? 'rect' : 'diamond',
+        alpha: 1
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        particles.forEach(p => {
+          if (p.y > canvas.height + 20) return;
+          active = true;
+
+          p.x  += p.vx;
+          p.y  += p.vy;
+          p.rot += p.vrot;
+          p.vy  += 0.08; // gravity
+          p.vx  *= 0.995;
+          if (p.y > canvas.height * 0.6) p.alpha -= 0.015;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'rect') {
+            ctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(0, -p.size/2);
+            ctx.lineTo(p.size/2, 0);
+            ctx.lineTo(0, p.size/2);
+            ctx.lineTo(-p.size/2, 0);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.restore();
+        });
+
+        if (active && frame < 180) {
+          frame++;
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animate();
+    }
+
+    // ── Check URL params for shared card ──
+    function checkSharedCard() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('dari') && params.get('untuk') && params.get('pesan')) {
+        // Temporarily save shared data
+        const sharedData = {
+          pengirim: params.get('dari'),
+          penerima: params.get('untuk'),
+          pesan: params.get('pesan'),
+          template: params.get('tpl') || '1',
+          createdAt: new Date().toISOString()
+        };
+        localStorage.setItem('lebaranCard', JSON.stringify(sharedData));
+        // Clean URL without reload
+        history.replaceState({}, '', window.location.pathname);
+        showToast('🎴 Kartu ucapan telah dimuat!');
+      }
+    }
+
+    // ── Init ──
+    checkSharedCard();
+    setTimeout(renderCard, 200);
+  </script>
+</body>
+</html>

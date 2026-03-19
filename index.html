@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Idul Fitri 1447 H – Lebaran E-Card</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Landing Page Specific ── */
+
+    .landing {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Crescent moon top */
+    .moon-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .moon-svg {
+      width: 80px;
+      height: 80px;
+      filter: drop-shadow(0 0 18px rgba(201,168,76,0.6));
+      animation: floatUp 4s ease-in-out infinite;
+    }
+
+    /* Star field */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: var(--gold-light);
+      border-radius: 50%;
+      animation: flicker var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Mosque silhouette */
+    .mosque-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 900px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .mosque-svg {
+      width: 100%;
+      opacity: 0.18;
+    }
+
+    /* Lanterns row */
+    .lanterns-row {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 28px;
+      align-items: flex-end;
+    }
+
+    .lantern-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+    }
+
+    .lantern-wrap:nth-child(1) { animation: sway 3.2s ease-in-out infinite; }
+    .lantern-wrap:nth-child(2) { animation: sway 2.8s ease-in-out infinite reverse; animation-delay: 0.5s; }
+    .lantern-wrap:nth-child(3) { animation: sway 3.5s ease-in-out infinite; animation-delay: 1s; }
+
+    .lantern-svg {
+      filter: drop-shadow(0 0 14px rgba(201,168,76,0.7));
+      animation: flicker 2.5s ease-in-out infinite;
+    }
+
+    .lantern-wrap:nth-child(1) .lantern-svg { width: 44px; }
+    .lantern-wrap:nth-child(2) .lantern-svg { width: 56px; }
+    .lantern-wrap:nth-child(3) .lantern-svg { width: 44px; }
+
+    .lantern-string {
+      width: 2px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    /* Main Arabic */
+    .arabic-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      color: var(--gold);
+      line-height: 1.3;
+      text-shadow: 0 2px 20px rgba(201,168,76,0.4);
+      animation: fadeInDown 0.9s ease both;
+      margin-bottom: 4px;
+    }
+
+    /* Sub heading */
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.2;
+      animation: fadeInDown 1s 0.15s ease both;
+      margin-bottom: 6px;
+    }
+
+    .year-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--green-deep);
+      padding: 3px 16px;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      animation: fadeIn 1s 0.3s ease both;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--cream-dark);
+      max-width: 480px;
+      line-height: 1.7;
+      opacity: 0.85;
+      animation: fadeInUp 1s 0.45s ease both;
+      margin-bottom: 36px;
+    }
+
+    .cta-wrap {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 1s 0.6s ease both;
+    }
+
+    /* Floating ketupat elements */
+    .ketupat-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ketupat {
+      position: absolute;
+      opacity: 0.12;
+      animation: floatUp var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Ornamental top/bottom borders */
+    .border-top, .border-bottom {
+      position: fixed;
+      left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg,
+        var(--green-deep) 0%,
+        var(--gold) 20%,
+        var(--gold-light) 50%,
+        var(--gold) 80%,
+        var(--green-deep) 100%);
+      z-index: 999;
+    }
+
+    .border-top { top: 0; }
+    .border-bottom { bottom: 0; }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      opacity: 0.6;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      animation: fadeIn 1s 1.5s ease both;
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      transform: rotate(45deg);
+      animation: floatUp 1.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="bg-pattern"></div>
+    <div class="border-top"></div>
+    <div class="border-bottom"></div>
+
+    <!-- Star field -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating ketupat -->
+    <div class="ketupat-field" id="ketupat-field"></div>
+
+    <!-- Mosque silhouette background -->
+    <div class="mosque-wrap">
+      <svg class="mosque-svg" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ground -->
+        <rect x="0" y="220" width="900" height="40" fill="#c9a84c"/>
+        <!-- Center dome big -->
+        <ellipse cx="450" cy="160" rx="80" ry="75" fill="#c9a84c"/>
+        <rect x="370" y="160" width="160" height="60" fill="#c9a84c"/>
+        <!-- Center dome top crescent -->
+        <path d="M450 95 Q460 80 470 95 Q455 88 450 95Z" fill="#e8c96a"/>
+        <!-- Left dome -->
+        <ellipse cx="310" cy="185" rx="55" ry="50" fill="#c9a84c"/>
+        <rect x="255" y="185" width="110" height="35" fill="#c9a84c"/>
+        <!-- Right dome -->
+        <ellipse cx="590" cy="185" rx="55" ry="50" fill="#c9a84c"/>
+        <rect x="535" y="185" width="110" height="35" fill="#c9a84c"/>
+        <!-- Left minaret -->
+        <rect x="140" y="100" width="28" height="120" fill="#c9a84c"/>
+        <polygon points="154,75 141,105 167,105" fill="#c9a84c"/>
+        <!-- Right minaret -->
+        <rect x="732" y="100" width="28" height="120" fill="#c9a84c"/>
+        <polygon points="746,75 733,105 759,105" fill="#c9a84c"/>
+        <!-- Small minarets -->
+        <rect x="220" y="130" width="20" height="90" fill="#c9a84c"/>
+        <polygon points="230,112 220,135 240,135" fill="#c9a84c"/>
+        <rect x="660" y="130" width="20" height="90" fill="#c9a84c"/>
+        <polygon points="670,112 660,135 680,135" fill="#c9a84c"/>
+        <!-- Walls -->
+        <rect x="168" y="200" width="564" height="20" fill="#c9a84c"/>
+        <!-- Arches -->
+        <path d="M220 220 Q235 195 250 220" fill="none" stroke="#1a5c3f" stroke-width="2"/>
+        <path d="M270 220 Q285 195 300 220" fill="none" stroke="#1a5c3f" stroke-width="2"/>
+        <path d="M600 220 Q615 195 630 220" fill="none" stroke="#1a5c3f" stroke-width="2"/>
+        <path d="M650 220 Q665 195 680 220" fill="none" stroke="#1a5c3f" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- Main content -->
+    <main class="landing">
+      <!-- Moon -->
+      <div class="moon-wrap">
+        <svg class="moon-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="40" r="28" fill="#c9a84c"/>
+          <circle cx="55" cy="32" r="22" fill="#0d3d2b"/>
+          <!-- Stars near moon -->
+          <polygon points="20,16 22,22 28,22 23,26 25,32 20,28 15,32 17,26 12,22 18,22" fill="#e8c96a" opacity="0.9"/>
+          <polygon points="66,54 67.5,58.5 72,58.5 68.5,61 70,65.5 66,63 62,65.5 63.5,61 60,58.5 64.5,58.5" fill="#e8c96a" opacity="0.7" transform="scale(0.7) translate(28,32)"/>
+        </svg>
+      </div>
+
+      <!-- Lanterns -->
+      <div class="lanterns-row">
+        <div class="lantern-wrap">
+          <div class="lantern-string"></div>
+          <svg class="lantern-svg" viewBox="0 0 44 60" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="22" cy="30" rx="16" ry="22" fill="#c9a84c"/>
+            <ellipse cx="22" cy="30" rx="10" ry="18" fill="#e8c96a" opacity="0.6"/>
+            <rect x="19" y="8" width="6" height="4" rx="2" fill="#a07830"/>
+            <rect x="20" y="48" width="4" height="6" rx="2" fill="#a07830"/>
+            <line x1="22" y1="54" x2="22" y2="60" stroke="#a07830" stroke-width="1.5"/>
+            <!-- Glow -->
+            <ellipse cx="22" cy="30" rx="8" ry="14" fill="#fff8dc" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="lantern-wrap">
+          <div class="lantern-string"></div>
+          <svg class="lantern-svg" viewBox="0 0 56 72" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="28" cy="36" rx="20" ry="28" fill="#b8830a"/>
+            <ellipse cx="28" cy="36" rx="13" ry="22" fill="#e8a820" opacity="0.7"/>
+            <rect x="24" y="8" width="8" height="5" rx="2" fill="#7a5000"/>
+            <rect x="25" y="59" width="6" height="7" rx="2" fill="#7a5000"/>
+            <line x1="28" y1="66" x2="28" y2="72" stroke="#7a5000" stroke-width="2"/>
+            <!-- Glow -->
+            <ellipse cx="28" cy="36" rx="10" ry="18" fill="#fff8dc" opacity="0.4"/>
+            <!-- Pattern -->
+            <path d="M18 28 Q28 20 38 28 Q28 36 18 28Z" fill="rgba(255,255,255,0.15)"/>
+          </svg>
+        </div>
+        <div class="lantern-wrap">
+          <div class="lantern-string"></div>
+          <svg class="lantern-svg" viewBox="0 0 44 60" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="22" cy="30" rx="16" ry="22" fill="#c9a84c"/>
+            <ellipse cx="22" cy="30" rx="10" ry="18" fill="#e8c96a" opacity="0.6"/>
+            <rect x="19" y="8" width="6" height="4" rx="2" fill="#a07830"/>
+            <rect x="20" y="48" width="4" height="6" rx="2" fill="#a07830"/>
+            <line x1="22" y1="54" x2="22" y2="60" stroke="#a07830" stroke-width="1.5"/>
+            <ellipse cx="22" cy="30" rx="8" ry="14" fill="#fff8dc" opacity="0.35"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Arabic Greeting -->
+      <p class="arabic-title">عِيدُ الفِطْرِ مُبَارَك</p>
+
+      <!-- Main Title -->
+      <h1 class="main-title">Selamat Idul Fitri</h1>
+      <div class="year-badge">1447 H / 2026 M</div>
+
+      <div class="gold-divider wide"></div>
+
+      <p class="tagline">
+        Rayakan momen kebahagiaan dengan berbagi ucapan yang tulus.<br>
+        Buat kartu digital Lebaran yang indah dan kirimkan kepada orang tercinta.
+      </p>
+
+      <div class="cta-wrap">
+        <a href="form.html" class="btn btn-gold">
+          🕌 Buat Ucapan Sekarang
+        </a>
+        <a href="card.html" class="btn btn-outline" id="btn-lihat-kartu">
+          👁 Lihat Kartu Saya
+        </a>
+      </div>
+    </main>
+
+    <!-- Audio control button -->
+    <button id="audio-control" class="muted" title="Putar/Pause Musik Takbiran">
+      <span class="icon-sound">🔊</span>
+      <span class="icon-mute">🔇</span>
+    </button>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+  </div>
+
+  <!-- Embed a simple takbiran tone using Web Audio API (no file needed) -->
+  <audio id="bg-audio" loop>
+    <!-- We'll generate via Web Audio API in JS instead -->
+  </audio>
+
+  <script src="script.js"></script>
+  <script>
+    // ── Generate star field ──
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 3 + 1;
+      s.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        top: ${Math.random() * 80}%;
+        left: ${Math.random() * 100}%;
+        --dur: ${2 + Math.random() * 4}s;
+        --delay: ${Math.random() * 3}s;
+        opacity: ${0.3 + Math.random() * 0.7};
+      `;
+      starsEl.appendChild(s);
+    }
+
+    // ── Generate floating ketupat ──
+    const field = document.getElementById('ketupat-field');
+    for (let i = 0; i < 10; i++) {
+      const k = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const size = 30 + Math.random() * 40;
+      k.setAttribute('viewBox', '0 0 60 60');
+      k.setAttribute('width', size);
+      k.setAttribute('height', size);
+      k.style.cssText = `
+        position:absolute;
+        top: ${Math.random() * 90}%;
+        left: ${Math.random() * 95}%;
+        --dur: ${5 + Math.random() * 5}s;
+        --delay: ${Math.random() * 4}s;
+        opacity: 0.1;
+        animation: floatUp var(--dur) ease-in-out var(--delay) infinite;
+      `;
+      // Ketupat (diamond) shape
+      k.innerHTML = `
+        <polygon points="30,5 55,30 30,55 5,30" fill="#c9a84c" stroke="#e8c96a" stroke-width="2"/>
+        <polygon points="30,14 46,30 30,46 14,30" fill="none" stroke="#e8c96a" stroke-width="1" opacity="0.5"/>
+        <line x1="30" y1="5" x2="30" y2="55" stroke="#e8c96a" stroke-width="0.8" opacity="0.4"/>
+        <line x1="5" y1="30" x2="55" y2="30" stroke="#e8c96a" stroke-width="0.8" opacity="0.4"/>
+      `;
+      field.appendChild(k);
+    }
+
+    // ── Check if user has existing card data ──
+    const savedData = localStorage.getItem('lebaranCard');
+    if (!savedData) {
+      document.getElementById('btn-lihat-kartu').style.opacity = '0.5';
+      document.getElementById('btn-lihat-kartu').title = 'Belum ada kartu. Buat ucapan dulu!';
+    }
+
+    // ── Audio control via Web Audio API (simple takbiran melody) ──
+    let audioCtx = null;
+    let isPlaying = false;
+    let intervalId = null;
+
+    function initAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    function playTone(freq, duration, startTime, gain = 0.08) {
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      gainNode.gain.setValueAtTime(0, startTime);
+      gainNode.gain.linearRampToValueAtTime(gain, startTime + 0.05);
+      gainNode.gain.linearRampToValueAtTime(0, startTime + duration - 0.05);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    }
+
+    // Simple melody: Allahu Akbar motif
+    function playMelody() {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const notes = [
+        [392, 0.4], [440, 0.4], [494, 0.6],
+        [440, 0.4], [392, 0.4], [349, 0.8],
+        [392, 0.4], [440, 0.4], [494, 0.4], [523, 0.8],
+        [494, 0.4], [440, 0.4], [392, 1.2],
+      ];
+      let t = now;
+      notes.forEach(([freq, dur]) => {
+        playTone(freq, dur * 0.9, t);
+        t += dur;
+      });
+      if (isPlaying) {
+        intervalId = setTimeout(playMelody, (t - now) * 1000 + 300);
+      }
+    }
+
+    document.getElementById('audio-control').addEventListener('click', function() {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      isPlaying = !isPlaying;
+      this.classList.toggle('muted', !isPlaying);
+      if (isPlaying) {
+        playMelody();
+        showToast('🎵 Musik Takbiran diputar');
+      } else {
+        clearTimeout(intervalId);
+        showToast('🔇 Musik dihentikan');
+      }
+    });
+  </script>
+</body>
+</html>
